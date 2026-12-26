@@ -5,9 +5,13 @@ from fastapi import APIRouter
 from backend.ai_evaluator.mock_evaluator import MockAIEvaluator
 from backend.ai_evaluator.service import EvaluationService
 from backend.presentation.routes import service
+from backend.retry_fallback.fallback import FallbackEvaluator
+from backend.retry_fallback.retry import ResilientEvaluator
 
 router = APIRouter(prefix="/api")
-evaluation_service = EvaluationService(MockAIEvaluator())
+evaluation_service = EvaluationService(
+    ResilientEvaluator(MockAIEvaluator(), FallbackEvaluator())
+)
 
 
 @router.get("/penyewaan/{id_sewa}")
