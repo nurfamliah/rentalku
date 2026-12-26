@@ -1,5 +1,7 @@
 """Business Logic Layer: aturan bisnis rental kendaraan."""
 
+from uuid import uuid4
+
 from backend.business_logic.exceptions import (
     InvalidNameError,
     InvalidStockError,
@@ -71,7 +73,7 @@ class RentalService:
         return kendaraan
 
     # ---------- Penyewaan ----------
-    def sewa(self, id_kendaraan, penyewa, lama_hari):
+    def sewa(self, id_kendaraan, penyewa, lama_hari, nik=None):
         kendaraan = self.detail_kendaraan(id_kendaraan)
         if len(penyewa.strip()) < 3:
             raise InvalidNameError("Nama penyewa minimal 3 karakter")
@@ -79,6 +81,8 @@ class RentalService:
             raise InvalidValueError("Lama sewa harus 1 sampai 30 hari")
         self.kurangi_unit(id_kendaraan, 1)
         return self.sewa_repo.add({
+            "token": str(uuid4()),
+            "nik": nik,
             "id_kendaraan": id_kendaraan,
             "penyewa": penyewa.strip(),
             "lama_hari": lama_hari,
@@ -98,3 +102,14 @@ class RentalService:
 
     def daftar_sewa(self):
         return self.sewa_repo.get_all()
+
+    # ---------- Laporan ----------
+    def laporan(self):
+        kendaraan = self.kendaraan_repo.get_all()
+        sewa = self.sewa_repo.get_all()
+        return {
+            "total_kendaraan": len(kendaraan),
+            "unit_tersedia": sum(k["jumlah_unit"] for k in kendaraan),
+            "sewa_aktif": sum(1 for s in sewa if s["status"] == "AKTIF"),
+            "total_pendapatan": sum(s["total_biaya"] for s in sewa),
+        }

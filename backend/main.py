@@ -1,8 +1,12 @@
 from fastapi import FastAPI
 
+from backend.business_logic.exceptions import DomainError
 from backend.config import SECRET_TOKEN
+from backend.presentation.routes import router, tangani_domain_error
 
-app = FastAPI(title="RentalKu - Sistem Manajemen Rental Kendaraan")
+app = FastAPI(title="RentaalKu - Sistem Manajemen Rental Kendaraan")
+app.include_router(router)
+app.add_exception_handler(DomainError, tangani_domain_error)
 
 
 @app.get("/")
