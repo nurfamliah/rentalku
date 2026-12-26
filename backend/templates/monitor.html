@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring - RentalKu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Monitoring Real-Time RentalKu</h1>
+    <p>Status koneksi: <strong id="status">Menghubungkan...</strong></p>
+    <div class="kartu-grid">
+      <div class="kartu">Pengguna online<b id="online">0</b></div>
+      <div class="kartu">Unit tersedia<b id="unit">-</b></div>
+      <div class="kartu">Sewa aktif<b id="aktif">-</b></div>
+    </div>
+
+    <h2>Info otomatis server</h2>
+    <p id="push">Menunggu kiriman server...</p>
+
+    <h2>Riwayat pesan dan aktivitas</h2>
+    <form id="form">
+      <input id="teks" placeholder="Tulis pesan" maxlength="200" required>
+      <button>Kirim</button>
+    </form>
+    <ul id="riwayat"></ul>
+  </main>
+  <script src="/assets/js/ws_client.js"></script>
+</body>
+</html>
