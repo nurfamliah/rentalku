@@ -90,10 +90,14 @@ class RentalService:
             "status": "AKTIF",
         })
 
-    def kembalikan(self, id_sewa):
+    def detail_sewa(self, id_sewa):
         sewa = self.sewa_repo.get(id_sewa)
         if sewa is None:
             raise NotFoundError("Data penyewaan tidak ditemukan")
+        return sewa
+
+    def kembalikan(self, id_sewa):
+        sewa = self.detail_sewa(id_sewa)
         if sewa["status"] != "AKTIF":
             raise InvalidValueError("Kendaraan sudah dikembalikan")
         self.detail_kendaraan(sewa["id_kendaraan"])["jumlah_unit"] += 1

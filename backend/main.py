@@ -5,11 +5,13 @@ from backend.business_logic.exceptions import DomainError
 from backend.config import SECRET_TOKEN
 from backend.presentation.audit_routes import router as audit_router
 from backend.presentation.audit_routes import tracker
+from backend.presentation.evaluasi_routes import router as evaluasi_router
 from backend.presentation.routes import router, tangani_domain_error
 
 app = FastAPI(title="RentalKu - Sistem Manajemen Rental Kendaraan")
 app.include_router(router)
 app.include_router(audit_router)
+app.include_router(evaluasi_router)
 app.add_exception_handler(DomainError, tangani_domain_error)
 
 
