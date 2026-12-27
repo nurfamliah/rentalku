@@ -5,25 +5,30 @@
 }
 * { box-sizing: border-box; }
 body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: var(--krem); color: var(--hitam); }
-main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-h1 { font-size: 2.4rem; font-weight: 900; line-height: 1.1; }
+main { max-width: 1200px; margin: 0 auto; padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 32px) 48px; }
+h1 { font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem); font-weight: 900; line-height: 1.1; }
 h2 { font-weight: 900; }
 
-nav { background: var(--putih); border-bottom: var(--garis); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; }
-nav a { color: var(--hitam); text-decoration: none; font-weight: 700; padding: 6px 14px; border: var(--garis); border-radius: 99px; background: var(--putih); }
-nav a:hover { background: var(--biru); }
+nav { background: var(--putih); border-bottom: var(--garis); padding: 12px 16px; position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.merek { font-size: 1.3rem; font-weight: 900; }
+#menu { display: flex; flex-wrap: wrap; gap: 8px; }
+#menu a { color: var(--hitam); text-decoration: none; font-weight: 700; padding: 6px 14px; border: var(--garis); border-radius: 99px; background: var(--putih); transition: transform .15s, box-shadow .15s; }
+#menu a:hover { background: var(--biru); transform: translateY(-3px); box-shadow: 0 3px 0 var(--hitam); }
+#menu a[aria-current="page"] { background: var(--kuning); box-shadow: 3px 3px 0 var(--hitam); }
+#tombol-menu { display: none; margin: 0; }
 
-.hero { background: var(--toska); border: var(--garis); box-shadow: var(--bayang); padding: 32px; margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-.hero h1 { font-size: 3rem; margin: 0 0 12px; max-width: 480px; }
-.jendela { width: 220px; border: var(--garis); box-shadow: var(--bayang); background: var(--magenta); }
-.jendela div { background: var(--putih); border-bottom: var(--garis); padding: 4px 10px; font-weight: 900; letter-spacing: 3px; }
-.jendela p { background: var(--putih); border: var(--garis); border-radius: 99px; margin: 36px -20px 36px 30px; padding: 8px 16px; font-weight: 700; }
+.hero { background: var(--toska); border: var(--garis); box-shadow: var(--bayang); padding: clamp(18px, 3vw, 40px); margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.hero h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.6rem); margin: 0 0 12px; max-width: 480px; }
+.jendela { flex: 1 1 260px; max-width: 340px; border: var(--garis); box-shadow: var(--bayang); background: var(--magenta); }
+.jendela .titik { background: var(--putih); border-bottom: var(--garis); padding: 4px 10px; font-weight: 900; letter-spacing: 3px; }
+.jendela form { margin: 0; padding: 24px 16px; }
+.jendela input { flex: 1 1 140px; min-width: 0; border-radius: 99px; }
 
 .tombol, button { display: inline-block; font: inherit; font-weight: 800; color: var(--hitam); text-decoration: none; background: var(--putih); border: var(--garis); border-radius: 99px; box-shadow: 4px 4px 0 var(--hitam); padding: 8px 18px; margin-right: 10px; cursor: pointer; }
 .tombol:hover, button:hover { background: var(--biru); }
 .tombol:active, button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hitam); }
 
-.kartu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 24px; }
+.kartu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px; margin-bottom: 24px; }
 .kartu { background: var(--putih); border: var(--garis); border-radius: 12px; box-shadow: var(--bayang); padding: 16px; font-weight: 700; }
 .kartu b { display: block; font-size: 2rem; font-weight: 900; }
 .kartu-grid .kartu:nth-child(1) { background: var(--toska); }
@@ -42,8 +47,39 @@ td button { margin: 2px 6px 2px 0; padding: 3px 10px; box-shadow: 2px 2px 0 var(
 li { margin: 6px 0; }
 .pesan:not(:empty) { font-weight: 800; background: var(--kuning); border: var(--garis); padding: 8px 12px; }
 
-@media (max-width: 600px) {
-  .hero h1 { font-size: 2.2rem; }
-  .jendela { display: none; }
-  table { display: block; overflow-x: auto; }
+.tombol, button { margin-bottom: 8px; transition: transform .15s, box-shadow .15s; }
+a.kartu { transition: transform .15s, box-shadow .15s; }
+a.kartu:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--hitam); }
+.kartu b { overflow-wrap: anywhere; }
+#detail { overflow-wrap: anywhere; }
+input:focus, select:focus { outline: none; box-shadow: 4px 4px 0 var(--hitam); }
+a:focus-visible, button:focus-visible { outline: 3px dashed var(--hitam); outline-offset: 3px; }
+.cari { width: 100%; max-width: 360px; margin-bottom: 16px; }
+tbody tr:hover { background: var(--krem); }
+[hidden] { display: none !important; }
+
+/* Layar laptop dibelah, tablet, dan HP */
+@media (max-width: 800px) {
+  #tombol-menu { display: inline-block; }
+  #menu { display: none; width: 100%; flex-direction: column; }
+  nav.terbuka #menu { display: flex; }
+  .jendela { max-width: none; }
+}
+@media (max-width: 700px) {
+  form > * { width: 100%; }
+  .jendela form > * { width: auto; }
+  input, select { min-width: 0; }
+  .cari { max-width: none; }
+  table, tbody, tr, td { display: block; }
+  table { border: 0; box-shadow: none; background: none; }
+  thead { display: none; }
+  tr { background: var(--putih); border: var(--garis); border-radius: 12px; box-shadow: var(--bayang); margin-bottom: 18px; padding: 6px 12px; }
+  td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 0; text-align: right; overflow-wrap: anywhere; }
+  td[data-label]::before { content: attr(data-label); font-weight: 900; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.hero > * { min-width: 0; }
+@media (max-width: 500px) {
+  .jendela form { display: block; }
+  .jendela input, .jendela button { width: 100%; margin: 0 0 12px; }
 }

@@ -8,13 +8,18 @@
 </head>
 <body>
   <nav>
+    <strong class="merek">RentalKu</strong>
+    <button id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+    <div id="menu">
     <a href="/">Dashboard</a><a href="/kendaraan">Kendaraan</a><a href="/penyewaan">Penyewaan</a>
     <a href="/riwayat">Riwayat</a><a href="/monitor">Monitoring</a><a href="/laporan">Laporan</a>
     <a href="/csr">CSR</a><a href="/ssr">SSR</a>
+    </div>
   </nav>
   <main>
     {% block isi %}{% endblock %}
   </main>
+  <script src="/assets/js/app.js"></script>
   {% block skrip %}{% endblock %}
 </body>
 </html>

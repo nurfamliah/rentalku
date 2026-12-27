@@ -8,18 +8,21 @@
     <a class="tombol" href="/penyewaan">Sewa Sekarang</a>
     <a class="tombol" href="/kendaraan">Lihat Kendaraan</a>
   </div>
-  <div class="jendela" aria-hidden="true">
-    <div>&bull;&bull;&bull;</div>
-    <p>Cari mobil...</p>
+  <div class="jendela">
+    <div class="titik" aria-hidden="true">&bull;&bull;&bull;</div>
+    <form action="/kendaraan">
+      <input type="search" name="q" placeholder="Cari kendaraan..." aria-label="Cari kendaraan" required>
+      <button>Cari</button>
+    </form>
   </div>
 </section>
 
 <h2>Ringkasan</h2>
 <div class="kartu-grid">
-  <div class="kartu">Total kendaraan<b>{{ r.total_kendaraan }}</b></div>
-  <div class="kartu">Unit tersedia<b>{{ r.unit_tersedia }}</b></div>
-  <div class="kartu">Sewa aktif<b>{{ r.sewa_aktif }}</b></div>
-  <div class="kartu">Pendapatan<b>Rp{{ "{:,}".format(r.total_pendapatan).replace(",", ".") }}</b></div>
+  <a class="kartu" href="/kendaraan">Total kendaraan<b data-hitung="{{ r.total_kendaraan }}">{{ r.total_kendaraan }}</b></a>
+  <a class="kartu" href="/kendaraan">Unit tersedia<b data-hitung="{{ r.unit_tersedia }}">{{ r.unit_tersedia }}</b></a>
+  <a class="kartu" href="/penyewaan">Sewa aktif<b data-hitung="{{ r.sewa_aktif }}">{{ r.sewa_aktif }}</b></a>
+  <a class="kartu" href="/laporan">Pendapatan<b data-hitung="{{ r.total_pendapatan }}" data-awalan="Rp">Rp{{ "{:,}".format(r.total_pendapatan).replace(",", ".") }}</b></a>
 </div>
 
 <h2>Menu cepat</h2>

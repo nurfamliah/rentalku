@@ -1,18 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monitoring - RentalKu</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-  <nav>
-    <a href="/">Dashboard</a><a href="/kendaraan">Kendaraan</a><a href="/penyewaan">Penyewaan</a>
-    <a href="/riwayat">Riwayat</a><a href="/monitor">Monitoring</a><a href="/laporan">Laporan</a>
-    <a href="/csr">CSR</a><a href="/ssr">SSR</a>
-  </nav>
-  <main>
+{% extends "base.html" %}
+{% block judul %}Monitoring{% endblock %}
+{% block isi %}
     <h1>Monitoring Real-Time RentalKu</h1>
     <p>Status koneksi: <strong id="status">Menghubungkan...</strong></p>
     <div class="kartu-grid">
@@ -30,7 +18,7 @@
       <button>Kirim</button>
     </form>
     <ul id="riwayat"></ul>
-  </main>
+{% endblock %}
+{% block skrip %}
   <script src="/assets/js/ws_client.js"></script>
-</body>
-</html>
+{% endblock %}
