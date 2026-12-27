@@ -10,3 +10,12 @@
 {"timestamp": "2026-12-27T10:25:56", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}
 {"timestamp": "2026-12-27T10:26:19", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}
 {"timestamp": "2026-12-27T23:00:32", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}
+{"timestamp": "2026-12-28T00:13:09", "service": "FlakyEvaluator", "attempt": 1, "status": "success", "fallback": false}
+{"timestamp": "2026-12-28T00:13:09", "service": "FlakyEvaluator", "attempt": 1, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:10", "service": "FlakyEvaluator", "attempt": 2, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:12", "service": "FlakyEvaluator", "attempt": 3, "status": "success", "fallback": false}
+{"timestamp": "2026-12-28T00:13:12", "service": "FlakyEvaluator", "attempt": 1, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:13", "service": "FlakyEvaluator", "attempt": 2, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:15", "service": "FlakyEvaluator", "attempt": 3, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:19", "service": "FlakyEvaluator", "attempt": 4, "status": "failed", "fallback": false}
+{"timestamp": "2026-12-28T00:13:19", "service": "FallbackEvaluator", "attempt": 5, "status": "success", "fallback": true}
