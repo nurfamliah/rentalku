@@ -5,6 +5,17 @@ function tampilPesan(teks) {
   el("pesan").textContent = teks;
 }
 
+// Pesan yang mudah dibaca untuk error validasi (422) dari server
+const ATURAN = {
+  nama: "Nama penyewa harus 3 sampai 60 karakter",
+  nik: "NIK harus tepat 16 angka",
+  lama_hari: "Lama sewa harus 1 sampai 30 hari",
+  id_kendaraan: "Pilih kendaraan terlebih dahulu",
+  jenis: "Jenis harus MOBIL atau MOTOR",
+  harga_per_hari: "Harga per hari harus lebih dari 0",
+  jumlah_unit: "Jumlah unit tidak boleh minus",
+};
+
 async function api(url, method = "GET", body) {
   const respons = await fetch(url, {
     method,
@@ -14,7 +25,7 @@ async function api(url, method = "GET", body) {
   const data = await respons.json();
   if (!respons.ok) {
     const pesan = data.pesan ||
-      data.detail.map((d) => `${d.loc.at(-1)}: ${d.msg}`).join("; ");
+      data.detail.map((d) => ATURAN[d.loc.at(-1)] || "Isian tidak valid").join(". ");
     throw new Error(pesan);
   }
   return data;
