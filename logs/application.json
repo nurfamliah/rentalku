@@ -19,3 +19,4 @@
 {"timestamp": "2026-12-28T00:13:15", "service": "FlakyEvaluator", "attempt": 3, "status": "failed", "fallback": false}
 {"timestamp": "2026-12-28T00:13:19", "service": "FlakyEvaluator", "attempt": 4, "status": "failed", "fallback": false}
 {"timestamp": "2026-12-28T00:13:19", "service": "FallbackEvaluator", "attempt": 5, "status": "success", "fallback": true}
+{"timestamp": "2026-12-28T00:45:12", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}
