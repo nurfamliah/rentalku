@@ -70,16 +70,29 @@ tbody tr:hover { background: var(--krem); }
   .jendela form > * { width: auto; }
   input, select { min-width: 0; }
   .cari { max-width: none; }
-  table, tbody, tr, td { display: block; }
-  table { border: 0; box-shadow: none; background: none; }
-  thead { display: none; }
-  tr { background: var(--putih); border: var(--garis); border-radius: 12px; box-shadow: var(--bayang); margin-bottom: 18px; padding: 6px 12px; }
-  td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 0; text-align: right; overflow-wrap: anywhere; }
-  td[data-label]::before { content: attr(data-label); font-weight: 900; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .hero > * { min-width: 0; }
 @media (max-width: 500px) {
   .jendela form { display: block; }
   .jendela input, .jendela button { width: 100%; margin: 0 0 12px; }
+}
+
+/* Sidebar di layar lebar */
+@media (min-width: 801px) {
+  body { padding-left: 210px; }
+  nav { position: fixed; top: 0; bottom: 0; left: 0; width: 210px; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 20px; padding: 20px 16px; border-bottom: 0; border-right: var(--garis); background: var(--toska); overflow-y: auto; }
+  #menu { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+  #menu a:hover { transform: translateX(4px); box-shadow: -4px 0 0 var(--hitam); }
+  .hero { background: var(--putih); }
+}
+
+/* Tabel jadi kartu jika ruangnya sempit */
+@media (max-width: 1000px) {
+  table, tbody, tr, td { display: block; }
+  table { border: 0; box-shadow: none; background: none; }
+  thead { display: none; }
+  tr { background: var(--putih); border: var(--garis); border-radius: 12px; box-shadow: var(--bayang); margin-bottom: 18px; padding: 6px 12px; }
+  td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 0; text-align: right; overflow-wrap: anywhere; }
+  td[data-label]::before { content: attr(data-label); font-weight: 900; text-align: left; }
 }

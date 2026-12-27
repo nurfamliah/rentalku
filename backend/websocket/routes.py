@@ -1,22 +1,20 @@
 """Endpoint WebSocket, halaman monitoring, dan server push."""
 
 import asyncio
-from pathlib import Path
 
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
 
 from backend.presentation.routes import service
+from backend.presentation.web_routes import templates
 from backend.websocket.manager import manager
 
 router = APIRouter()
-HALAMAN = Path(__file__).resolve().parents[1] / "templates" / "monitor.html"
 JEDA_PUSH = 5  # detik
 
 
 @router.get("/monitor")
-def halaman_monitor():
-    return FileResponse(HALAMAN)
+def halaman_monitor(request: Request):
+    return templates.TemplateResponse(request, "monitor.html")
 
 
 @router.websocket("/ws/monitor")
