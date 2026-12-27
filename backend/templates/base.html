@@ -4,17 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block judul %}{% endblock %} - RentalKu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23fbdf0a%22%20stroke%3D%22none%22/%3E%3Cg%20transform%3D%22translate%282.4%202.4%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M5%2016H3v-4l2-1%202-5h10l2%205%202%201v4h-2M9%2016h6M5%2011h14%22/%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216.5%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2216.5%22%20r%3D%222%22/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <nav>
-    <strong class="merek">RentalKu</strong>
+    <a class="merek" href="/">
+      <span class="logo"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16H3v-4l2-1 2-5h10l2 5 2 1v4h-2M9 16h6M5 11h14"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span>
+      <span>Rental<mark>Ku</mark><small>Sewa mudah, cepat</small></span>
+    </a>
     <button id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
     <div id="menu">
-    <a href="/">Dashboard</a><a href="/kendaraan">Kendaraan</a><a href="/penyewaan">Penyewaan</a>
-    <a href="/riwayat">Riwayat</a><a href="/monitor">Monitoring</a><a href="/laporan">Laporan</a>
-    <a href="/csr">CSR</a><a href="/ssr">SSR</a>
+      <a href="/"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></a>
+      <a href="/kendaraan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16H3v-4l2-1 2-5h10l2 5 2 1v4h-2M9 16h6M5 11h14"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><span>Kendaraan</span></a>
+      <a href="/penyewaan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span>Penyewaan</span></a>
+      <a href="/riwayat"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>Riwayat</span></a>
+      <a href="/monitor"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitoring</span></a>
+      <a href="/laporan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 17v-4M12.5 17v-7M16 17v-2"/></svg><span>Laporan</span></a>
+      <a href="/csr"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>CSR</span></a>
+      <a href="/ssr"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><span>SSR</span></a>
     </div>
+    <p class="kaki"><b>Kelompok 6</b>Sistem Informasi<br>UIN Alauddin Makassar</p>
   </nav>
   <main>
     {% block isi %}{% endblock %}
