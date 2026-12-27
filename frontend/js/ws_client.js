@@ -1,13 +1,23 @@
 const el = (id) => document.getElementById(id);
 let socket;
+let aktif = true; // false saat halaman ditinggalkan
+
+// Satu id untuk satu tab, tetap sama walaupun di-refresh
+let idTab = sessionStorage.getItem("idTab");
+if (!idTab) {
+  idTab = Math.random().toString(36).slice(2);
+  sessionStorage.setItem("idTab", idTab);
+}
 
 function sambungkan() {
   const skema = location.protocol === "https:" ? "wss" : "ws";
-  socket = new WebSocket(`${skema}://${location.host}/ws/monitor`);
+  socket = new WebSocket(`${skema}://${location.host}/ws/monitor?tab=${idTab}`);
+  const koneksi = socket;
 
   socket.onopen = () => (el("status").textContent = "Terhubung");
 
   socket.onclose = () => {
+    if (!aktif || koneksi !== socket) return;
     el("status").textContent = "Terputus, mencoba lagi...";
     setTimeout(sambungkan, 3000);
   };
@@ -36,6 +46,17 @@ el("form").addEventListener("submit", (event) => {
     socket.send(el("teks").value);
     el("teks").value = "";
   }
+});
+
+// Putuskan koneksi saat pindah halaman, sambungkan lagi jika kembali (tombol Back)
+window.addEventListener("pagehide", () => {
+  aktif = false;
+  socket.close();
+});
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  aktif = true;
+  sambungkan();
 });
 
 sambungkan();
