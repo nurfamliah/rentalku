@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{% endblock %} - RentalKu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Dashboard</a><a href="/kendaraan">Kendaraan</a><a href="/penyewaan">Penyewaan</a>
+    <a href="/riwayat">Riwayat</a><a href="/monitor">Monitoring</a><a href="/laporan">Laporan</a>
+    <a href="/csr">CSR</a><a href="/ssr">SSR</a>
+  </nav>
+  <main>
+    {% block isi %}{% endblock %}
+  </main>
+  {% block skrip %}{% endblock %}
+</body>
+</html>

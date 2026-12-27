@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block judul %}Riwayat Aktivitas{% endblock %}
+{% block isi %}
+<h1>Riwayat Aktivitas</h1>
+<div class="kartu-grid">
+  <div class="kartu">Total request<b>{{ r.total_request }}</b></div>
+  <div class="kartu">IP unik<b>{{ r.jumlah_ip_unik }}</b></div>
+</div>
+<h2>Per status code</h2>
+<table>
+  <thead><tr><th>Status</th><th>Jumlah</th><th>Endpoint</th></tr></thead>
+  <tbody>
+  {% for status, jumlah in r.jumlah_per_status.items() %}
+    <tr><td>{{ status }}</td><td>{{ jumlah }}</td><td>{{ r.endpoint_per_status[status] | unique | join(", ") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>20 aktivitas terakhir</h2>
+<table>
+  <thead><tr><th>IP</th><th>Endpoint</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for e in r.riwayat | reverse %}
+    <tr><td>{{ e.ip_address }}</td><td>{{ e.endpoint }}</td><td>{{ e.status_code }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

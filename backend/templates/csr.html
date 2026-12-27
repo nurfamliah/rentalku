@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block judul %}CSR{% endblock %}
+{% block isi %}
+<h1>Daftar Kendaraan (CSR)</h1>
+<p id="status">Memuat data...</p>
+<table>
+  <thead><tr><th>ID</th><th>Nama</th><th>Jenis</th><th>Harga/hari</th><th>Unit</th></tr></thead>
+  <tbody id="data"></tbody>
+</table>
+{% endblock %}
+{% block skrip %}
+  <script src="/assets/js/csr.js"></script>
+{% endblock %}

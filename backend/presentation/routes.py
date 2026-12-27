@@ -17,6 +17,12 @@ router = APIRouter(prefix="/api")
 service = RentalService(MemoryRepository(), MemoryRepository())
 service.tambah_kendaraan("Toyota Avanza", "MOBIL", 350000, 3)
 service.tambah_kendaraan("Honda Beat", "MOTOR", 80000, 1)
+# Data contoh sampai 30 kendaraan, agar uji CSR dan SSR adil
+for nomor in range(3, 31):
+    if nomor % 2:
+        service.tambah_kendaraan(f"Mobil Contoh {nomor}", "MOBIL", 300000, 2)
+    else:
+        service.tambah_kendaraan(f"Motor Contoh {nomor}", "MOTOR", 75000, 2)
 
 
 def tangani_domain_error(request: Request, error: DomainError):

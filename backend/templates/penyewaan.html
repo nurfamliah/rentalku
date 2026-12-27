@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block judul %}Penyewaan{% endblock %}
+{% block isi %}
+<h1>Penyewaan</h1>
+<p id="pesan" class="pesan"></p>
+<form id="form">
+  <select id="kendaraan" required></select>
+  <input id="nama" placeholder="Nama penyewa" required>
+  <input id="nik" placeholder="NIK (16 angka)" required>
+  <input id="lama" type="number" placeholder="Lama (hari)" required>
+  <button>Sewa</button>
+</form>
+<div id="detail" class="kartu" hidden></div>
+<table>
+  <thead><tr><th>ID</th><th>Penyewa</th><th>Kendaraan</th><th>Hari</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody id="data"></tbody>
+</table>
+{% endblock %}
+{% block skrip %}
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/penyewaan.js"></script>
+{% endblock %}

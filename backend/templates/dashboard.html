@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard{% endblock %}
+{% block isi %}
+<h1>Dashboard RentalKu</h1>
+<div class="kartu-grid">
+  <div class="kartu">Total kendaraan<b>{{ r.total_kendaraan }}</b></div>
+  <div class="kartu">Unit tersedia<b>{{ r.unit_tersedia }}</b></div>
+  <div class="kartu">Sewa aktif<b>{{ r.sewa_aktif }}</b></div>
+  <div class="kartu">Pendapatan<b>Rp{{ "{:,}".format(r.total_pendapatan) }}</b></div>
+</div>
+{% endblock %}

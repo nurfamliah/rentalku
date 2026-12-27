@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block judul %}SSR{% endblock %}
+{% block isi %}
+<h1>Daftar Kendaraan (SSR)</h1>
+<p>Data disusun di server.</p>
+<table>
+  <thead><tr><th>ID</th><th>Nama</th><th>Jenis</th><th>Harga/hari</th><th>Unit</th></tr></thead>
+  <tbody>
+  {% for k in kendaraan %}
+    <tr><td>{{ k.id }}</td><td>{{ k.nama }}</td><td>{{ k.jenis }}</td><td>Rp{{ "{:,}".format(k.harga_per_hari).replace(",", ".") }}</td><td>{{ k.jumlah_unit }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

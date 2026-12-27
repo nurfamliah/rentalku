@@ -7,3 +7,5 @@
 {"timestamp": "2026-12-27T00:41:00", "service": "FlakyEvaluator", "attempt": 3, "status": "failed", "fallback": false}
 {"timestamp": "2026-12-27T00:41:04", "service": "FlakyEvaluator", "attempt": 4, "status": "failed", "fallback": false}
 {"timestamp": "2026-12-27T00:41:04", "service": "FallbackEvaluator", "attempt": 5, "status": "success", "fallback": true}
+{"timestamp": "2026-12-27T10:25:56", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}
+{"timestamp": "2026-12-27T10:26:19", "service": "MockAIEvaluator", "attempt": 1, "status": "success", "fallback": false}

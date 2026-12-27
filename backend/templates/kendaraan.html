@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block judul %}Kendaraan{% endblock %}
+{% block isi %}
+<h1>Kelola Kendaraan</h1>
+<p id="pesan" class="pesan"></p>
+<form id="form">
+  <input type="hidden" id="id">
+  <input id="nama" placeholder="Nama kendaraan" required>
+  <select id="jenis"><option>MOBIL</option><option>MOTOR</option></select>
+  <input id="harga" type="number" placeholder="Harga per hari" required>
+  <input id="unit" type="number" placeholder="Jumlah unit" required>
+  <button>Simpan</button>
+  <button type="reset">Batal</button>
+</form>
+<div id="detail" class="kartu" hidden></div>
+<table>
+  <thead><tr><th>ID</th><th>Nama</th><th>Jenis</th><th>Harga/hari</th><th>Unit</th><th>Aksi</th></tr></thead>
+  <tbody id="data"></tbody>
+</table>
+{% endblock %}
+{% block skrip %}
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/kendaraan.js"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block judul %}Laporan{% endblock %}
+{% block isi %}
+<h1>Laporan Rental</h1>
+<p>Total pendapatan: <strong>Rp{{ "{:,}".format(r.total_pendapatan) }}</strong>, sewa aktif: <strong>{{ r.sewa_aktif }}</strong></p>
+<table>
+  <thead><tr><th>ID</th><th>Penyewa</th><th>Hari</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for s in sewa %}
+    <tr><td>{{ s.id }}</td><td>{{ s.penyewa }}</td><td>{{ s.lama_hari }}</td><td>Rp{{ "{:,}".format(s.total_biaya) }}</td><td>{{ s.status }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">Belum ada penyewaan</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
