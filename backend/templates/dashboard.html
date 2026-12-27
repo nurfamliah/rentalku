@@ -1,11 +1,31 @@
 {% extends "base.html" %}
 {% block judul %}Dashboard{% endblock %}
 {% block isi %}
-<h1>Dashboard RentalKu</h1>
+<section class="hero">
+  <div>
+    <h1>Sewa Kendaraan Tanpa Ribet</h1>
+    <p>Dashboard RentalKu: pantau unit, penyewaan, dan pendapatan.</p>
+    <a class="tombol" href="/penyewaan">Sewa Sekarang</a>
+    <a class="tombol" href="/kendaraan">Lihat Kendaraan</a>
+  </div>
+  <div class="jendela" aria-hidden="true">
+    <div>&bull;&bull;&bull;</div>
+    <p>Cari mobil...</p>
+  </div>
+</section>
+
+<h2>Ringkasan</h2>
 <div class="kartu-grid">
   <div class="kartu">Total kendaraan<b>{{ r.total_kendaraan }}</b></div>
   <div class="kartu">Unit tersedia<b>{{ r.unit_tersedia }}</b></div>
   <div class="kartu">Sewa aktif<b>{{ r.sewa_aktif }}</b></div>
-  <div class="kartu">Pendapatan<b>Rp{{ "{:,}".format(r.total_pendapatan) }}</b></div>
+  <div class="kartu">Pendapatan<b>Rp{{ "{:,}".format(r.total_pendapatan).replace(",", ".") }}</b></div>
+</div>
+
+<h2>Menu cepat</h2>
+<div class="kartu-grid">
+  <a class="kartu" href="/monitor">Monitoring<b>Live</b></a>
+  <a class="kartu" href="/riwayat">Riwayat<b>Log</b></a>
+  <a class="kartu" href="/laporan">Laporan<b>Data</b></a>
 </div>
 {% endblock %}
