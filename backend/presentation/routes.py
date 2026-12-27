@@ -18,11 +18,41 @@ service = RentalService(MemoryRepository(), MemoryRepository())
 service.tambah_kendaraan("Toyota Avanza", "MOBIL", 350000, 3)
 service.tambah_kendaraan("Honda Beat", "MOTOR", 80000, 1)
 # Data contoh sampai 30 kendaraan, agar uji CSR dan SSR adil
-for nomor in range(3, 31):
-    if nomor % 2:
-        service.tambah_kendaraan(f"Mobil Contoh {nomor}", "MOBIL", 300000, 2)
-    else:
-        service.tambah_kendaraan(f"Motor Contoh {nomor}", "MOTOR", 75000, 2)
+MOBIL_LAIN = [
+    ("Daihatsu Xenia", 325000),
+    ("Toyota Innova Reborn", 500000),
+    ("Honda Brio", 300000),
+    ("Mitsubishi Xpander", 400000),
+    ("Suzuki Ertiga", 350000),
+    ("Toyota Calya", 300000),
+    ("Daihatsu Sigra", 280000),
+    ("Honda HR-V", 550000),
+    ("Toyota Rush", 400000),
+    ("Nissan Livina", 375000),
+    ("Wuling Confero", 300000),
+    ("Toyota Fortuner", 900000),
+    ("Mitsubishi Pajero Sport", 950000),
+    ("Toyota Agya", 275000),
+]
+MOTOR_LAIN = [
+    ("Honda Vario 160", 120000),
+    ("Yamaha NMAX", 150000),
+    ("Honda Scoopy", 85000),
+    ("Yamaha Mio M3", 70000),
+    ("Honda PCX 160", 160000),
+    ("Yamaha Aerox 155", 130000),
+    ("Honda Genio", 80000),
+    ("Yamaha Fazzio", 90000),
+    ("Suzuki NEX II", 70000),
+    ("Honda Supra X 125", 70000),
+    ("Yamaha Fino", 75000),
+    ("Honda CB150R", 130000),
+    ("Yamaha Vixion", 125000),
+    ("Suzuki Address", 80000),
+]
+for mobil, motor in zip(MOBIL_LAIN, MOTOR_LAIN):
+    service.tambah_kendaraan(mobil[0], "MOBIL", mobil[1], 2)
+    service.tambah_kendaraan(motor[0], "MOTOR", motor[1], 2)
 
 
 def tangani_domain_error(request: Request, error: DomainError):
