@@ -123,6 +123,16 @@ Kode error: 400 (melanggar aturan data), 404 (tidak ditemukan), 409 (unit tidak 
 | CSR gagal (`/csr?gagal=1`) | Pesan error tampil |
 | Java SOLID | Seluruh bagian berjalan, nota tersimpan di `java-module/out/nota.txt` |
 
+### Bukti Pengujian
+![Nama ditolak](docs/screenshots/uji-nama.png)
+![Swagger 422](docs/screenshots/swagger-422.png)
+![AI Evaluator](docs/screenshots/ai-evaluator.png)
+![Retry dan fallback](docs/screenshots/retry.png)
+![Log JSON](docs/screenshots/log-json.png)
+![Java SOLID](docs/screenshots/java.png)
+![CSR gagal](docs/screenshots/csr-gagal.png)
+![Environment](docs/screenshots/env-example.png)
+
 ## 11. Git dan Riwayat Commit
 Repository: https://github.com/nurfamliah/rentalku
 
@@ -136,6 +146,11 @@ Repository: https://github.com/nurfamliah/rentalku
 8. `feat: monitoring real-time dengan WebSocket`
 9. `feat: antarmuka web, CSR, dan SSR`
 10. `feat: modul Java dengan lima prinsip SOLID`
+11. `style: tampilan neo-brutalism, responsif, dan sidebar`
+12. `fix: jumlah pengguna online di monitoring`
+13. `fix: pesan error validasi berbahasa Indonesia`
+14. `chore: ganti data contoh dengan nama kendaraan asli`
+15. `docs: screenshot bukti pengujian`
 
 ![Riwayat Git](docs/screenshots/git-log.png)
 
@@ -149,17 +164,19 @@ Repository: https://github.com/nurfamliah/rentalku
 ![Swagger](docs/screenshots/swagger.png)
 
 ## 13. Hasil Lighthouse
-Pengaturan: Lighthouse 13.6.0, Mobile (Moto G Power), Performance, Slow 4G. "Slow 4G" adalah nama baru dari preset "Fast 3G".
+Pengaturan: Lighthouse, mode Navigation, Mobile, kategori Performance, Slow 4G. "Slow 4G" adalah nama baru dari preset "Fast 3G".
 
 | Metrik | CSR | SSR |
 | --- | --- | --- |
-| First Contentful Paint (FCP) | 0.9 s | 0.8 s |
-| Largest Contentful Paint (LCP) | 0.9 s | 0.8 s |
+| First Contentful Paint (FCP) | 1.0 s | 0.9 s |
+| Largest Contentful Paint (LCP) | 1.0 s | 0.9 s |
+| Total Blocking Time (TBT) | 100 ms | 0 ms |
+| Cumulative Layout Shift (CLS) | 0 | 0 |
 
 ![Lighthouse CSR](docs/screenshots/lighthouse-csr.png)
 ![Lighthouse SSR](docs/screenshots/lighthouse-ssr.png)
 
-**Analisis:** SSR sedikit lebih cepat karena data sudah ada di dalam HTML yang dikirim server. Pada CSR, browser masih harus memuat JavaScript lalu mengambil data dari API sebelum tabel tampil. Selisihnya hanya 0,1 detik karena ukuran halaman kecil dan datanya hanya 30 kendaraan. CLS CSR 0,002 dan SSR 0, karena tabel CSR berubah saat data masuk.
+**Analisis:** SSR lebih cepat 0,1 detik pada FCP dan LCP karena data sudah ada di dalam HTML yang dikirim server. Pada CSR, browser harus memuat JavaScript lalu mengambil data dari API sebelum tabel tampil. Kerja JavaScript itu juga terlihat pada TBT, yaitu 100 ms pada CSR dan 0 ms pada SSR. Selisihnya kecil karena aplikasi dijalankan di komputer lokal dan datanya hanya 30 kendaraan.
 
 ## 14. Kesimpulan
 Sepuluh materi praktikum berhasil diterapkan dalam satu aplikasi rental kendaraan. Pemisahan lapisan dan penggunaan interface membuat komponen dapat diganti tanpa mengubah logika utama. Keterbatasan saat ini: data masih disimpan di memori, evaluator dan notifikasi masih simulasi, dan belum ada login. Pengembangan berikutnya dapat menambahkan database dan autentikasi.
